@@ -60,3 +60,8 @@ pre {
     font-family:
         MapleMonoNFCN, "Fira Mono", "Consolas", "Menlo", "Monaco", monospace;
 }
+
+/* Keep the gutter on the table cell so a single line gets the same spacing. */
+.highlight-wrapper .chroma .lntable .lntd:first-child {
+    padding-inline-end: 0.75em;
+}
