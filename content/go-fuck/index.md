@@ -1,7 +1,7 @@
 ---
 title: "go-fuck"
 date: "2026-11-09"
-lastmod: "2026-11-30"
+lastmod: "2026-12-01"
 showPagination: false
 description: "A local command-line correction tool for Linux, macOS, and Windows."
 showDate: false
@@ -65,10 +65,11 @@ Follow the reload instructions printed by setup. After a command fails, type `fu
 
 By default, go-fuck prefers terminal logs when available and may rerun the failed command if it cannot retrieve its output. Use `--preview` or `--explain` if the original command must not run again. See [capture modes](https://github.com/leafevans/go-fuck#terminal-capture-and-instant-mode) for details.
 
-## What's new in v4.4.2
+## What's new in v4.5.1
 
-- Recognize Simplified Chinese PowerShell command-not-found errors and filter Windows command candidates by executable extension.
-- Preserve `--no-` when correcting misspelled Git options.
-- Explain whether output was unavailable or no enabled rule produced a suggestion.
+- Terminal handling now uses pinned pure-Go libraries — `golang.org/x/term`, `creack/pty` and, on Windows, `charmbracelet/x/conpty` — while keeping the same single executable and the same command-execution safety boundaries.
+- The Windows terminal replay keeps whole grapheme clusters, so emoji, flags, skin-tone modifiers and combining characters render correctly in suggestions and in instant mode.
+- The correction path no longer cleans bare program names or rebuilds the builtin-command lookup on every rule, cutting allocated bytes per correction by roughly 70% in the documented benchmarks. That is an allocation improvement, not a speed claim.
+- Fix narrow-terminal tab handling and malformed UTF-8 replay, and exercise real PTY input, restoration and resizing on macOS CI.
 
-[Release notes](https://github.com/leafevans/go-fuck/releases/tag/v4.4.2) · [Full documentation](https://github.com/leafevans/go-fuck#readme) · [Report an issue](https://github.com/leafevans/go-fuck/issues)
+[Release notes](https://github.com/leafevans/go-fuck/releases/tag/v4.5.1) · [Full documentation](https://github.com/leafevans/go-fuck#readme) · [Report an issue](https://github.com/leafevans/go-fuck/issues)
