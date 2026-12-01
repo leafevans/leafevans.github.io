@@ -84,7 +84,7 @@
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:published_time" content="2026-11-09T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-01T00:00:00+00:00">
 
   
 	<meta name="twitter:card" content="summary">
@@ -136,8 +136,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.d81a38862a48b1d8098366649532160bdb02caaaf5f7cbce8a65758326cd180efb24312bc7089be0c8ebedbcfe27fab2afdefa70bcb482c2e03c8496f2e93a8a.css"
-    integrity="sha512-2Bo4hipIsdgJg2ZklTIWC9sCyqr198vOimV1gybNGA77JDErxwib4Mjr7bz&#43;J/qyr976cLy0gsLgPISW8uk6ig==">
+    href="/css/main.bundle.min.460533712b5ae39b10a36e57079ec00dc7a3b2a77e37195ee3b8a54b9720a74ee75d6dec8f15cde6a7cb5a8bf0d79abcd407a8034d4b6846fc15d6d13e843c2a.css"
+    integrity="sha512-RgUzcSta45sQo25XB57ADcejsqd&#43;Nxle47ilS5cgp07nXW3sjxXN5qfLWovw15q81AeoA01LaEb8FdbRPoQ8Kg==">
 
   
   
@@ -268,12 +268,12 @@
     "dateCreated": "2026-11-09T00:00:00\u002b00:00",
     "datePublished": "2026-11-09T00:00:00\u002b00:00",
     
-    "dateModified": "2026-11-30T00:00:00\u002b00:00",
+    "dateModified": "2026-12-01T00:00:00\u002b00:00",
     
     
     
     "mainEntityOfPage": "true",
-    "wordCount": "268"
+    "wordCount": "343"
   }]
   </script>
 
@@ -1003,7 +1003,7 @@
   <ul>
     <li><a href="#install">Install</a></li>
     <li><a href="#quick-start">Quick start</a></li>
-    <li><a href="#whats-new-in-v442">What&rsquo;s new in v4.4.2</a></li>
+    <li><a href="#whats-new-in-v451">What&rsquo;s new in v4.5.1</a></li>
   </ul>
 </nav>
   </div>
@@ -1019,7 +1019,7 @@
   <ul>
     <li><a href="#install">Install</a></li>
     <li><a href="#quick-start">Quick start</a></li>
-    <li><a href="#whats-new-in-v442">What&rsquo;s new in v4.4.2</a></li>
+    <li><a href="#whats-new-in-v451">What&rsquo;s new in v4.5.1</a></li>
   </ul>
 </nav>
   </div>
@@ -1148,21 +1148,22 @@
 </table>
 <p>By default, go-fuck prefers terminal logs when available and may rerun the failed command if it cannot retrieve its output. Use <code>--preview</code> or <code>--explain</code> if the original command must not run again. See <a href="https://github.com/leafevans/go-fuck#terminal-capture-and-instant-mode"  target="_blank" rel="noreferrer">capture modes</a> for details.</p>
 
-<h2 class="relative group">What&rsquo;s new in v4.4.2
-    <div id="whats-new-in-v442" class="anchor"></div>
+<h2 class="relative group">What&rsquo;s new in v4.5.1
+    <div id="whats-new-in-v451" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#whats-new-in-v442" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#whats-new-in-v451" aria-label="锚点">#</a>
     </span>
     
 </h2>
 <ul>
-<li>Recognize Simplified Chinese PowerShell command-not-found errors and filter Windows command candidates by executable extension.</li>
-<li>Preserve <code>--no-</code> when correcting misspelled Git options.</li>
-<li>Explain whether output was unavailable or no enabled rule produced a suggestion.</li>
+<li>Terminal handling now uses pinned pure-Go libraries — <code>golang.org/x/term</code>, <code>creack/pty</code> and, on Windows, <code>charmbracelet/x/conpty</code> — while keeping the same single executable and the same command-execution safety boundaries.</li>
+<li>The Windows terminal replay keeps whole grapheme clusters, so emoji, flags, skin-tone modifiers and combining characters render correctly in suggestions and in instant mode.</li>
+<li>The correction path no longer cleans bare program names or rebuilds the builtin-command lookup on every rule, cutting allocated bytes per correction by roughly 70% in the documented benchmarks. That is an allocation improvement, not a speed claim.</li>
+<li>Fix narrow-terminal tab handling and malformed UTF-8 replay, and exercise real PTY input, restoration and resizing on macOS CI.</li>
 </ul>
-<p><a href="https://github.com/leafevans/go-fuck/releases/tag/v4.4.2"  target="_blank" rel="noreferrer">Release notes</a> · <a href="https://github.com/leafevans/go-fuck#readme"  target="_blank" rel="noreferrer">Full documentation</a> · <a href="https://github.com/leafevans/go-fuck/issues"  target="_blank" rel="noreferrer">Report an issue</a></p>
+<p><a href="https://github.com/leafevans/go-fuck/releases/tag/v4.5.1"  target="_blank" rel="noreferrer">Release notes</a> · <a href="https://github.com/leafevans/go-fuck#readme"  target="_blank" rel="noreferrer">Full documentation</a> · <a href="https://github.com/leafevans/go-fuck/issues"  target="_blank" rel="noreferrer">Report an issue</a></p>
 
           
           
